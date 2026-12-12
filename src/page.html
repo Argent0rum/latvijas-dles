@@ -244,7 +244,7 @@ h3 { font: 800 17px var(--display); margin: 0; }
   <section id="g-kur" class="stage">
     <div class="mapcard">
       <svg id="kur-map" role="img" aria-label="Latvijas karte"></svg>
-      <div class="mapfoot"><span id="kur-maphint">Pieskaries kartei, lai atzīmētu vietu</span><span class="num">0 km · 1000 &nbsp;10 km · 860 &nbsp;30 km · 580</span></div>
+      <div class="mapfoot"><span id="kur-maphint">Pieskaries kartei, lai atzīmētu vietu</span><span class="num">0 km · 1000 &nbsp;10 km · 860 &nbsp;30 km · 600</span></div>
     </div>
     <aside class="panel">
       <div>
@@ -517,9 +517,9 @@ function kurPicks(day) {
   }
   return kurSim.days[day];
 }
-// From 13.12.2026 scoring is a little more generous (map ~+6%, number games ~+3%); earlier days keep the old scale
+// From 13.12.2026 scoring is a little more generous (map ~+7%, number games ~+3%); earlier days keep the old scale
 const SCORE_CUT = dayOf("2026-12-13");
-const kPoints = (d) => (d <= 2 ? 1000 : Math.round(1000 * Math.exp(-(d - 2) / (n >= SCORE_CUT ? 52 : 45))));
+const kPoints = (d) => (d <= 2 ? 1000 : Math.round(1000 * Math.exp(-(d - 2) / (n >= SCORE_CUT ? 54 : 45))));
 const kGrade = (d) => (d <= 10 ? 0 : d <= 30 ? 1 : d <= 60 ? 2 : 3);
 const K_SQ = ["🟩", "🟨", "🟧", "🟥"];
 let kPuzzle, kState, kLayer, kPending = null, kRevealed = false;
