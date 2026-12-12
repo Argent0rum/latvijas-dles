@@ -258,7 +258,7 @@ h3 { font: 800 17px var(--display); margin: 0; }
   <section id="g-kur" class="stage">
     <div class="mapcard">
       <svg id="kur-map" role="img" aria-label="Latvijas karte"></svg>
-      <div class="mapfoot"><span id="kur-maphint">Pieskaries kartei, lai atzīmētu vietu</span><span class="num">0 km · 1000 &nbsp;10 km · 840 &nbsp;30 km · 540</span></div>
+      <div class="mapfoot"><span id="kur-maphint">Pieskaries kartei, lai atzīmētu vietu</span><span class="num">0 km · 1000 &nbsp;10 km · 850 &nbsp;30 km · 560</span></div>
     </div>
     <aside class="panel">
       <div>
@@ -361,7 +361,7 @@ h3 { font: 800 17px var(--display); margin: 0; }
       <div>
         <div class="eyebrow">Cik maksā? · vidējās cenas Latvijā</div>
         <p class="prompt" id="cena-title"></p>
-        <p class="sub" id="cena-sub">Tā nav konkrētas firmas cena: CSP katram produktam aprēķina vidējo cenu visām markām un veikaliem Latvijā. Jo tuvāk, jo vairāk punktu: 5% kļūda vēl dod ~840.</p>
+        <p class="sub" id="cena-sub">Tā nav konkrētas firmas cena: CSP katram produktam aprēķina vidējo cenu visām markām un veikaliem Latvijā. Jo tuvāk, jo vairāk punktu: 5% kļūda vēl dod ~850.</p>
       </div>
       <div class="result" id="cena-result" hidden>
         <pre class="share" id="cena-share"></pre>
@@ -684,7 +684,9 @@ function kurPicks(day) {
   }
   return kurSim.days[day];
 }
-const kPoints = (d) => (d <= 2 ? 1000 : Math.round(1000 * Math.exp(-(d - 2) / 45)));
+// From 13.12.2026 scoring is a little more generous (map ~+3%, number games ~+1.5%); earlier days keep the old scale
+const SCORE_CUT = dayOf("2026-12-13");
+const kPoints = (d) => (d <= 2 ? 1000 : Math.round(1000 * Math.exp(-(d - 2) / (n >= SCORE_CUT ? 48 : 45))));
 const kGrade = (d) => (d <= 10 ? 0 : d <= 30 ? 1 : d <= 60 ? 2 : 3);
 const K_SQ = ["🟩", "🟨", "🟧", "🟥"];
 let kPuzzle, kState, kLayer, kPending = null, kRevealed = false;
@@ -1305,7 +1307,7 @@ function parseNum(raw) {
   if (!/^\d*\.?\d+$/.test(s)) return NaN;
   return parseFloat(s) * mul;
 }
-const ePoints = (g, a) => Math.round(1000 * Math.exp(-3.5 * Math.abs(Math.log(g / a))));
+const ePoints = (g, a) => Math.round(1000 * Math.exp(-(n >= SCORE_CUT ? 3.4 : 3.5) * Math.abs(Math.log(g / a))));
 const eGrade = (g, a) => { const r = Math.abs(Math.log(g / a)); return r <= Math.log(1.05) ? 0 : r <= Math.log(1.15) ? 1 : r <= Math.log(1.35) ? 2 : 3; };
 function pickDaily(sim, pool, slots, day, cool, seedBase, accept) {
   while (sim.day < day) {
